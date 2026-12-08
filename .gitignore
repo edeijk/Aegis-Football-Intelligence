@@ -221,3 +221,64 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ============================================================
+# AEGIS Football Intelligence - Project exclusions
+# ============================================================
+
+# IDE configuration
+.idea/
+.vscode/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Python quality tools
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Frontend dependencies and build output
+node_modules/
+frontend/dist/
+frontend/build/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Local football datasets
+data/raw/
+data/processed/
+data/private/
+
+# Machine learning and deep learning artifacts
+models/artifacts/
+*.pt
+*.pth
+*.onnx
+*.joblib
+
+# Video and tracking files
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Application output
+logs/
+exports/
+reports/generated/
+
+# Operating system files
+Thumbs.db
+.DS_Store
