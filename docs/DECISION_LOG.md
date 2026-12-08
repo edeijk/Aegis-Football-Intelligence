@@ -123,3 +123,77 @@ Status: Proposed
 
 Source code, project documentation and Git commits
 use English to support an international portfolio.
+
+---
+
+## ADR-012 — Local Development Port
+
+**Date:** 2026-12-08
+
+**Status:** Accepted
+
+### Context
+
+TCP port 8000 is occupied by a Windows system process
+and is included in the Windows TCP port exclusion list
+on the development laptop.
+
+### Decision
+
+Use TCP port 8080 for local AFI development.
+
+Bind the development server to 127.0.0.1 by default.
+
+### Consequences
+
+- No operating system configuration changes are required.
+- The application remains accessible locally.
+- External device access requires separate validation.
+- Corporate security policies must be respected.
+
+---
+
+## ADR-013 — Dependency Version Locking
+
+**Date:** 2026-12-08
+
+**Status:** Accepted
+
+### Decision
+
+Maintain separate runtime and development requirements.
+
+Record the tested Python environment in
+requirements-lock.txt.
+
+### Known Technical Debt
+
+Starlette currently reports a deprecation warning
+for HTTPX integration with TestClient.
+
+All automated tests pass with the current dependency
+versions. Migration to HTTPX2 requires separate
+compatibility validation.
+
+---
+
+## ADR-014 — Git Line Ending Normalization
+
+**Date:** 2026-12-08
+
+**Status:** Accepted
+
+### Decision
+
+Use LF line endings for source code and text files.
+
+Maintain repository-specific normalization rules
+in .gitattributes.
+
+Windows batch and command scripts may use CRLF.
+
+### Rationale
+
+Ensure consistent source formatting across
+development environments and minimize unnecessary
+Git differences.

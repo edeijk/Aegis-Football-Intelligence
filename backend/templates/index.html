@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>{{ app_name }}</title>
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', path='/css/main.css') }}"
+    >
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-name">A E G I S</div>
+            <div class="brand-subtitle">
+                Football Intelligence
+            </div>
+        </div>
+
+        <div class="version">
+            Build {{ app_version }}
+        </div>
+    </header>
+
+    <div class="application">
+        <aside class="sidebar">
+            <div class="navigation-title">
+                WORKSPACES
+            </div>
+
+            <nav class="navigation">
+                <a class="nav-item active" href="/">
+                    Overview
+                </a>
+                <span class="nav-item">
+                    Desktop Analysis
+                </span>
+                <span class="nav-item">
+                    Pitchside
+                </span>
+                <span class="nav-item">
+                    Training Ground
+                </span>
+                <span class="nav-item">
+                    Presentation
+                </span>
+            </nav>
+        </aside>
+
+        <main class="workspace">
+            <section class="page-heading">
+                <div class="eyebrow">
+                    PROFESSIONAL FOOTBALL ANALYTICS
+                </div>
+
+                <h1>Football Intelligence</h1>
+
+                <p>
+                    Data-driven decision support for coaches,
+                    analysts, scouts and sporting directors.
+                </p>
+            </section>
+
+            <section class="module-grid">
+                {% for module in [
+                    ("Competition", "Standings and fixtures"),
+                    ("Match Analysis", "Match performance"),
+                    ("Player Intelligence", "Player profiles"),
+                    ("Scouting", "Recruitment and comparison"),
+                    ("Opposition", "Opponent preparation"),
+                    ("Training", "Team and player development"),
+                    ("Predictive AI", "Forecasting and models"),
+                    ("Visual Intelligence", "Video and tracking"),
+                    ("Reporting", "Professional presentations")
+                ] %}
+                <article class="module-card">
+                    <div class="module-status">
+                        PLANNED
+                    </div>
+
+                    <h2>{{ module[0] }}</h2>
+
+                    <p>{{ module[1] }}</p>
+                </article>
+                {% endfor %}
+            </section>
+
+            <section class="system-panel">
+                <div class="status-indicator"></div>
+                <div>
+                    <strong>Application operational</strong>
+                    <p>Foundation build successfully loaded.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="footer">
+        AEGIS &mdash; Turning Data into Intelligence.
+    </footer>
+</body>
+</html>
