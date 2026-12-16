@@ -1,0 +1,62 @@
+<div class="navigation-title">
+    {{ t("navigation.workspace") }}
+</div>
+
+<nav class="navigation">
+
+    {% for path, key in [
+        ("/", "navigation.overview"),
+        ("/competition", "navigation.competition"),
+        ("/fixtures", "navigation.fixtures")
+    ] %}
+
+        <a href="{{ path }}"
+           class="nav-item{% if request.url.path == path %} active{% endif %}"
+           {% if request.url.path == path %}
+               aria-current="page"
+           {% endif %}>
+            {{ t(key) }}
+        </a>
+
+    {% endfor %}
+
+    {% for key in [
+        "navigation.club",
+        "navigation.match",
+        "navigation.player",
+        "navigation.scouting",
+        "navigation.opposition",
+        "navigation.training",
+        "navigation.predictive",
+        "navigation.visual",
+        "navigation.reporting"
+    ] %}
+
+        <span class="nav-item">{{ t(key) }}</span>
+
+    {% endfor %}
+
+</nav>
+
+{% if request.url.path == "/" %}
+
+    <div class="navigation-title workspace-title">
+        {{ t("overview.workspaces") }}
+    </div>
+
+    <nav class="navigation">
+
+        {% for key in [
+            "overview.desktop",
+            "overview.pitchside",
+            "overview.training",
+            "overview.presentation"
+        ] %}
+
+            <span class="nav-item">{{ t(key) }}</span>
+
+        {% endfor %}
+
+    </nav>
+
+{% endif %}

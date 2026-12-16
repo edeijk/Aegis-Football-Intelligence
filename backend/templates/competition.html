@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ language }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Competition Intelligence | AEGIS</title>
+    <title>{{ t("competition.title") }} | AEGIS</title>
 
         <link rel="stylesheet"
           href="/static/css/main.css">
@@ -18,7 +18,8 @@
         type="image/png"
         href="/static/images/branding/aegis-icon.png"
     >
-</head>
+    <script src="/static/js/navigation.js" defer></script>
+    <script src="/static/js/language.js" defer></script>
 
 <body>
 
@@ -42,45 +43,18 @@
             </div>
 
             <div class="brand-project-description">
-                Professional Football Analytics
+                {{ t("brand.description") }}
             </div>
         </div>
     </div>
 
-    <div class="version">
-        Build {{ app_version }}
-    </div>
+    {% include "components/language_selector.html" %}
 </header>
 
 <div class="application">
 
     <aside class="sidebar">
-
-        <div class="navigation-title">
-            INTELLIGENCE WORKSPACE
-        </div>
-
-        <nav class="navigation">
-            <a href="/">Overview</a>
-
-            <a href="/competition"
-               class="active"
-               aria-current="page">
-                Competition
-            </a>
-
-            <span>Fixtures</span>
-            <span>Club Intelligence</span>
-            <span>Match Analysis</span>
-            <span>Player Intelligence</span>
-            <span>Scouting</span>
-            <span>Opposition</span>
-            <span>Training</span>
-            <span>Predictive AI</span>
-            <span>Visual Intelligence</span>
-            <span>Reporting</span>
-        </nav>
-
+        {% include "components/navigation.html" %}
     </aside>
 
     <main class="workspace">
@@ -89,19 +63,19 @@
 
             <div>
                 <div class="eyebrow">
-                    COMPETITION INTELLIGENCE
+                    {{ t("competition.eyebrow") }}
                 </div>
 
-                <h1>Competition Overview</h1>
+                <h1>{{ t("competition.title") }}</h1>
 
                 <p class="subtitle">
-                    Professional league performance analysis
+                    {{ t("competition.subtitle") }}
                 </p>
             </div>
 
             <a class="refresh-button"
                href="/competition?refresh=true">
-                Refresh data
+                {{ t("common.refresh") }}
             </a>
 
         </div>
@@ -109,8 +83,8 @@
         {% if error %}
 
         <section class="panel error-panel">
-            <h2>Data unavailable</h2>
-            <p>{{ error }}</p>
+            <h2>{{ t("error.title") }}</h2>
+            <p>{{ t(error) }}</p>
         </section>
 
         {% else %}
@@ -123,7 +97,7 @@
 
             <div>
                 <div class="eyebrow">
-                    {{ competition.country }}
+                    {{ country_text(competition.country) }}
                 </div>
 
                 <div class="competition-identity">
@@ -142,22 +116,18 @@
                 </div>
 
                 <p>
-                    Season {{ competition.season }}/
+                    {{ t("common.season") }} {{ competition.season }}/
                     {{- competition.season + 1 }}
                 </p>
             </div>
 
             <div class="competition-dates">
-                <span>Season period</span>
+                <span>{{ t("competition.season_period") }}</span>
 
                 <strong>
-                    {{ competition.season_start.strftime(
-                        '%d %b %Y'
-                    ) }}
+                    {{ date(competition.season_start) }}
                     –
-                    {{ competition.season_end.strftime(
-                        '%d %b %Y'
-                    ) }}
+                    {{ date(competition.season_end) }}
                 </strong>
             </div>
 
@@ -166,54 +136,52 @@
         <section class="kpi-grid">
 
             <article class="kpi-card">
-                <span>Clubs</span>
+                <span>{{ t("competition.clubs") }}</span>
                 <strong>{{ snapshot.team_count }}</strong>
-                <small>Competition participants</small>
+                <small>{{ t("competition.participants") }}</small>
             </article>
 
             <article class="kpi-card">
-                <span>League leader</span>
+                <span>{{ t("competition.leader") }}</span>
 
                 <strong class="team-kpi">
-                    {{ leader.team_name if leader else 'N/A' }}
+                    {{ leader.team_name if leader else t("common.na") }}
                 </strong>
 
                 <small>
-                    {{ leader.points if leader else 'N/A' }}
-                    points
+                    {{ number(leader.points) if leader else t("common.na") }}
+                    {{ t("competition.points") }}
                 </small>
             </article>
 
             <article class="kpi-card">
-                <span>Matches played</span>
+                <span>{{ t("competition.played") }}</span>
 
                 <strong>
                     {{ dashboard.matches_played }}
                 </strong>
 
-                <small>Completed league matches</small>
+                <small>{{ t("competition.completed") }}</small>
             </article>
 
             <article class="kpi-card">
-                <span>Total goals</span>
+                <span>{{ t("fixtures.total_goals") }}</span>
                 <strong>{{ dashboard.total_goals }}</strong>
-                <small>Goals scored this season</small>
+                <small>{{ t("competition.goals_description") }}</small>
             </article>
 
             <article class="kpi-card">
-                <span>Goals per match</span>
+                <span>{{ t("fixtures.goals_per_match") }}</span>
 
                 <strong>
                     {% if dashboard.goals_per_match is not none %}
-                        {{ '%.2f'|format(
-                            dashboard.goals_per_match
-                        ) }}
+                        {{ number(dashboard.goals_per_match, 2) }}
                     {% else %}
-                        N/A
+                        {{ t("common.na") }}
                     {% endif %}
                 </strong>
 
-                <small>Competition scoring average</small>
+                <small>{{ t("competition.average") }}</small>
             </article>
 
         </section>
@@ -222,8 +190,8 @@
 
             <div class="panel-heading">
                 <div>
-                    <h2>League Standings</h2>
-                    <p>Competition performance and recent form</p>
+                    <h2>{{ t("competition.standings") }}</h2>
+                    <p>{{ t("competition.standings_description") }}</p>
                 </div>
 
                 <span class="source-label">
@@ -237,18 +205,18 @@
 
                     <thead>
                         <tr>
-                            <th>POS</th>
-                            <th>CLUB</th>
-                            <th>P</th>
-                            <th>W</th>
-                            <th>D</th>
-                            <th>L</th>
-                            <th>GF</th>
-                            <th>GA</th>
-                            <th>GD</th>
-                            <th>PTS</th>
-                            <th>PPG</th>
-                            <th>FORM</th>
+                            <th>{{ t("table.position") }}</th>
+                            <th>{{ t("table.club") }}</th>
+                            <th>{{ t("table.played") }}</th>
+                            <th>{{ t("table.won") }}</th>
+                            <th>{{ t("table.drawn") }}</th>
+                            <th>{{ t("table.lost") }}</th>
+                            <th>{{ t("table.goals_for") }}</th>
+                            <th>{{ t("table.goals_against") }}</th>
+                            <th>{{ t("table.goal_difference") }}</th>
+                            <th>{{ t("table.points") }}</th>
+                            <th>{{ t("table.points_per_game") }}</th>
+                            <th>{{ t("table.form") }}</th>
                         </tr>
                     </thead>
 
@@ -308,9 +276,7 @@
                             <td>
                                 {% if team.points_per_game
                                       is not none %}
-                                    {{ '%.2f'|format(
-                                        team.points_per_game
-                                    ) }}
+                                    {{ number(team.points_per_game, 2) }}
                                 {% else %}
                                     —
                                 {% endif %}
@@ -331,7 +297,7 @@
                                             form-loss
                                         {% endif %}
                                     ">
-                                        {{ result }}
+                                        {{ form_text(result) }}
                                     </span>
 
                                 {% else %}
@@ -348,7 +314,7 @@
 
                         <tr>
                             <td colspan="12">
-                                No standings available.
+                                {{ t("competition.no_standings") }}
                             </td>
                         </tr>
 
@@ -361,14 +327,14 @@
             </div>
 
             <div class="table-legend">
-                <span>P: Played</span>
-                <span>W: Won</span>
-                <span>D: Drawn</span>
-                <span>L: Lost</span>
-                <span>GF: Goals for</span>
-                <span>GA: Goals against</span>
-                <span>GD: Goal difference</span>
-                <span>PPG: Points per game</span>
+                <span>{{ t("legend.played") }}</span>
+                <span>{{ t("legend.won") }}</span>
+                <span>{{ t("legend.drawn") }}</span>
+                <span>{{ t("legend.lost") }}</span>
+                <span>{{ t("legend.goals_for") }}</span>
+                <span>{{ t("legend.goals_against") }}</span>
+                <span>{{ t("legend.goal_difference") }}</span>
+                <span>{{ t("legend.points_per_game") }}</span>
             </div>
 
         </section>
@@ -379,8 +345,8 @@
 
                 <div class="panel-heading">
                     <div>
-                        <h2>Points Distribution</h2>
-                        <p>Relative competition performance</p>
+                        <h2>{{ t("competition.distribution") }}</h2>
+                        <p>{{ t("competition.distribution_description") }}</p>
                     </div>
                 </div>
 
@@ -390,7 +356,7 @@
 
                     <div class="chart-row">
 
-                        <<div class="chart-club">
+                        <div class="chart-club">
 
                             {% if show_football_logos and team.team_logo %}
                                 <img
@@ -432,7 +398,7 @@
                     </div>
 
                 {% else %}
-                    <p>No standings available.</p>
+                    <p>{{ t("competition.no_standings") }}</p>
                 {% endfor %}
 
                 </div>
@@ -443,8 +409,8 @@
 
                 <div class="panel-heading">
                     <div>
-                        <h2>Data Provider Monitoring</h2>
-                        <p>API-Football subscription and usage</p>
+                        <h2>{{ t("provider.title") }}</h2>
+                        <p>{{ t("provider.subtitle") }}</p>
                     </div>
                 </div>
 
@@ -458,39 +424,37 @@
 
                     <div class="provider-status">
                         {% if usage.active %}
-                            <span class="positive">Active</span>
+                            <span class="positive">{{ t("provider.active") }}</span>
                         {% else %}
-                            <span class="negative">Inactive</span>
+                            <span class="negative">{{ t("provider.inactive") }}</span>
                         {% endif %}
                     </div>
 
                     <div class="usage-grid">
 
                         <div class="usage-item">
-                            <span>Daily limit</span>
-                            <strong>{{ usage.daily_limit }}</strong>
+                            <span>{{ t("provider.limit") }}</span>
+                            <strong>{{ number(usage.daily_limit) }}</strong>
                         </div>
 
                         <div class="usage-item">
-                            <span>Requests used</span>
+                            <span>{{ t("provider.used") }}</span>
                             <strong>
-                                {{ usage.requests_used }}
+                                {{ number(usage.requests_used) }}
                             </strong>
                         </div>
 
                         <div class="usage-item">
-                            <span>Remaining</span>
+                            <span>{{ t("provider.remaining") }}</span>
                             <strong>
-                                {{ usage.requests_remaining }}
+                                {{ number(usage.requests_remaining) }}
                             </strong>
                         </div>
 
                         <div class="usage-item">
-                            <span>Available capacity</span>
+                            <span>{{ t("provider.capacity") }}</span>
                             <strong>
-                                {{ '%.2f'|format(
-                                    usage.available_percentage
-                                ) }}%
+                                {{ number(usage.available_percentage, 2) }}%
                             </strong>
                         </div>
 
@@ -507,30 +471,28 @@
                     </div>
 
                     <div class="provider-details">
-                        <span>Subscription expiration</span>
+                        <span>{{ t("provider.expiration") }}</span>
                         <strong>
                             {{ usage.subscription_end[:10] }}
                         </strong>
                     </div>
 
                     <div class="provider-details">
-                        <span>Status checked (UTC)</span>
+                        <span>{{ t("provider.checked") }}</span>
                         <strong>
-                            {{ usage.checked_at.strftime(
-                                '%d %b %Y %H:%M:%S'
-                            ) }}
+                            {{ date(usage.checked_at) }} {{ usage.checked_at.strftime('%H:%M:%S') }}
                         </strong>
                     </div>
 
                 {% else %}
 
-                    <p>Provider usage is currently unavailable.</p>
+                    <p>{{ t("provider.unavailable") }}</p>
 
                 {% endif %}
 
                 <div class="provider-details">
-                    <span>Dashboard cache</span>
-                    <strong>300 seconds</strong>
+                    <span>{{ t("provider.cache") }}</span>
+                    <strong>{{ t("provider.cache_duration") }}</strong>
                 </div>
 
             </section>
@@ -538,11 +500,9 @@
         </div>
 
         <div class="data-timestamp">
-            Data retrieved:
-            {{ snapshot.retrieved_at.strftime(
-                '%d %B %Y · %H:%M:%S'
-            ) }} UTC
-            | Source: {{ snapshot.source }}
+            {{ t("common.retrieved") }}:
+            {{ date(snapshot.retrieved_at) }} · {{ snapshot.retrieved_at.strftime('%H:%M:%S') }} UTC
+            | {{ t("common.source") }}: {{ snapshot.source }}
         </div>
 
         {% endif %}

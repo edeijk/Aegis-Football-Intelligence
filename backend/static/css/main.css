@@ -425,3 +425,73 @@ a.module-card {
         font-size: 14px;
     }
 }
+
+/* Application language selector */
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+.language-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.language-control label {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.language-control select {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.language-control select:hover {
+    border-color: var(--accent);
+}
+
+.language-control select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+    .header-controls {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .language-control label {
+        display: none;
+    }
+
+    .language-control select {
+        font-size: 12px;
+        padding: 6px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .topbar {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .header-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

@@ -1,0 +1,291 @@
+
+/* AEGIS Match Centre */
+
+.fixture-kpi-grid {
+    grid-template-columns: repeat(
+        auto-fit, minmax(150px, 1fr)
+    );
+}
+
+.fixture-status-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin: 0 0 24px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.matchweek-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.matchweek-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.matchweek-form label {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.matchweek-form select {
+    min-height: 44px;
+    padding: 10px 14px;
+    background: var(--background);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+}
+
+.matchweek-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    background: var(--background);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    text-decoration: none;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.matchweek-button:hover {
+    background: var(--surface-hover);
+    border-color: var(--accent);
+}
+
+.matchweek-button.disabled,
+.matchweek-button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.matchweek-button:focus-visible,
+.matchweek-form select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.matchweek-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 24px 0 18px;
+}
+
+.matchweek-heading h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.matchweek-heading span {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.fixture-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(min(100%, 340px), 1fr)
+    );
+    gap: 18px;
+}
+
+.fixture-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 220px;
+    padding: 18px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: border-color 150ms ease;
+}
+
+.fixture-card:hover {
+    border-color: var(--accent);
+}
+
+.fixture-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.fixture-date {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.fixture-status {
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-completed {
+    color: #36b6a0;
+    background: rgba(54, 182, 160, 0.12);
+}
+
+.status-scheduled {
+    color: var(--accent);
+    background: rgba(98, 185, 207, 0.12);
+}
+
+.status-live {
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.12);
+}
+
+.status-postponed {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.12);
+}
+
+.fixture-scoreboard {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 26px 0;
+}
+
+.fixture-team {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.fixture-team strong {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.team-role {
+    color: var(--text-secondary);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.fixture-score {
+    min-width: 76px;
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.fixture-score strong {
+    color: var(--accent);
+    font-size: 24px;
+    font-variant-numeric: tabular-nums;
+}
+
+.fixture-score .fixture-kickoff {
+    color: var(--text-primary);
+    font-size: 18px;
+}
+
+.fixture-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+@media (max-width: 1024px) {
+    .fixture-kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .fixture-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .matchweek-toolbar {
+        justify-content: center;
+    }
+
+    .matchweek-form {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .fixture-card {
+        padding: 14px;
+    }
+
+    .fixture-scoreboard {
+        gap: 8px;
+    }
+
+    .fixture-team strong {
+        font-size: 13px;
+    }
+
+    .fixture-score {
+        min-width: 60px;
+        padding: 10px;
+    }
+
+    .fixture-score strong {
+        font-size: 20px;
+    }
+
+    .matchweek-form {
+        order: -1;
+        width: 100%;
+    }
+
+    .matchweek-form label {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fixture-card {
+        transition: none;
+    }
+}

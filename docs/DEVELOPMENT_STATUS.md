@@ -208,3 +208,101 @@ Build. Learn. Amaze. Repeat.
 AEGIS - Applied AI & Data Intelligence
 
 Turning Data into Intelligence.
+
+---
+
+## Build 0.1.3 - Fixture Intelligence
+
+### Release date
+
+16 December 2026
+
+### Status
+
+Completed and validated.
+
+### Implemented functionality
+
+- Football fixture data models.
+- Fixture intelligence service.
+- Fixture dashboard service.
+- Match Centre.
+- Matchweek navigation.
+- Automatic matchweek selection.
+- Asynchronous matchweek navigation.
+- Scroll position preservation.
+- Browser history integration.
+- Fixture status classification.
+- Match result calculations.
+- Season progress monitoring.
+- Dashboard caching.
+- Europe/Amsterdam timezone support.
+- Dutch and English localization.
+- Persistent language preference.
+- Localized dates and number formatting.
+- Localized football terminology.
+- Responsive desktop and tablet interface.
+
+### Quality assurance
+
+- Automated tests: 171 passed.
+- Backend coverage: 98%.
+- Fixture dashboard coverage: 100%.
+- Fixture routes coverage: 100%.
+- Localization coverage: 100%.
+- Ruff linting: passed.
+- Ruff formatting: passed.
+- Mypy: passed.
+- Dependency validation: passed.
+
+### Manual acceptance testing
+
+- Desktop: passed.
+- iPad portrait: passed.
+- iPad landscape: passed.
+- Dutch interface: passed.
+- English interface: passed.
+- Matchweek navigation: passed.
+- Scroll position preservation: passed.
+- Browser history: passed.
+- Data refresh: passed.
+
+### Known technical debt
+
+- Starlette TestClient HTTPX deprecation warning.
+- Remaining competition service coverage gaps.
+- Remaining fixture model coverage gaps.
+- Automated browser regression testing.
+
+### Next development milestone
+
+Build 0.1.4 - Match Intelligence
+
+- Individual match detail workspace.
+- Match statistics.
+- Match events.
+- Starting lineups and formations.
+- Player match statistics.
+- Comparative match visualizations.
+- Match timeline.
+
+### Development environment
+
+- Python 3.12.
+- FastAPI.
+- Jinja2.
+- Pydantic.
+- API-Football.
+- Git and GitHub.
+- PyCharm.
+- Windows.
+
+### Resume instructions
+
+1. Pull the latest version from GitHub.
+2. Activate the local virtual environment.
+3. Install dependencies from requirements-lock.txt.
+4. Verify the local environment configuration.
+5. Execute all quality checks.
+6. Start the application on port 8080.
+7. Continue with Build 0.1.4.

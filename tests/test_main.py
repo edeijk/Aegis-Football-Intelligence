@@ -5,7 +5,10 @@ from fastapi.testclient import TestClient
 from backend.core.version import APP_NAME, APP_VERSION
 from backend.main import app
 
-client = TestClient(app)
+client = TestClient(
+    app,
+    cookies={"aegis_language": "en"},
+)
 
 
 def test_health_endpoint() -> None:
@@ -60,9 +63,10 @@ def test_homepage_competition_navigation() -> None:
         response = client.get("/")
 
     assert response.status_code == 200
+    assert '<html lang="nl">' in response.text
     assert 'href="/competition"' in response.text
-    assert "OPERATIONAL" in response.text
-    assert "Open Competition" in response.text
+    assert "BESCHIKBAAR" in response.text
+    assert "Open competitie" in response.text
 
 
 def test_homepage_application_version() -> None:
@@ -72,3 +76,39 @@ def test_homepage_application_version() -> None:
 
     assert response.status_code == 200
     assert f"Build {APP_VERSION}" in response.text
+
+
+def test_homepage_default_language() -> None:
+    """Verify that Dutch is the default application language."""
+    with TestClient(app) as local_client:
+        response = local_client.get("/")
+
+    assert response.status_code == 200
+    assert '<html lang="nl">' in response.text
+    assert "Overzicht" in response.text
+    assert "Wedstrijdprogramma" in response.text
+    assert "Open competitie" in response.text
+
+
+def test_homepage_english_language() -> None:
+    """Verify that English remains available."""
+    with TestClient(
+        app,
+        cookies={"aegis_language": "en"},
+    ) as local_client:
+        response = local_client.get("/")
+
+    assert response.status_code == 200
+    assert '<html lang="en">' in response.text
+    assert "Overview" in response.text
+    assert "Open Competition" in response.text
+
+
+def test_homepage_fixture_module() -> None:
+    """Verify that the fixture module is operational."""
+    with TestClient(app) as local_client:
+        response = local_client.get("/")
+
+    assert response.status_code == 200
+    assert 'href="/fixtures"' in response.text
+    assert "Open wedstrijdprogramma" in response.text

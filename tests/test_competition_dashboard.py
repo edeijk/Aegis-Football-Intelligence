@@ -361,11 +361,35 @@ def test_competition_provider_failure(
     client.close.assert_called_once_with()
 
 
+@pytest.mark.parametrize(
+    ("language", "distribution", "monitoring", "points", "ppg"),
+    [
+        (
+            "nl",
+            "Puntenverdeling",
+            "Databronmonitoring",
+            "PTN",
+            "PPW",
+        ),
+        (
+            "en",
+            "Points Distribution",
+            "Data Provider Monitoring",
+            "PTS",
+            "PPG",
+        ),
+    ],
+)
 def test_competition_page(
     monkeypatch: pytest.MonkeyPatch,
     dashboard: CompetitionDashboard,
+    language: str,
+    distribution: str,
+    monitoring: str,
+    points: str,
+    ppg: str,
 ) -> None:
-    """Verify successful competition page rendering."""
+    """Verify competition page rendering in both languages."""
     get_dashboard = Mock(return_value=dashboard)
 
     monkeypatch.setattr(
@@ -374,17 +398,23 @@ def test_competition_page(
         get_dashboard,
     )
 
-    with TestClient(app) as client:
+    with TestClient(
+        app,
+        cookies={"aegis_language": language},
+    ) as client:
         response = client.get("/competition")
 
     assert response.status_code == 200
     assert "text/html" in response.headers["content-type"]
+    assert f'<html lang="{language}">' in response.text
     assert "Eredivisie" in response.text
     assert f"Build {APP_VERSION}" in response.text
     assert "Test Club A" in response.text
     assert "Test Club B" in response.text
-    assert "Points Distribution" in response.text
-    assert "Data Provider Monitoring" in response.text
+    assert distribution in response.text
+    assert monitoring in response.text
+    assert f"<th>{points}</th>" in response.text
+    assert f"<th>{ppg}</th>" in response.text
     assert "/static/css/main.css" in response.text
     assert "/static/css/competition.css" in response.text
 
@@ -425,11 +455,26 @@ def test_competition_page_refresh(
         RuntimeError("Configuration unavailable."),
     ],
 )
+@pytest.mark.parametrize(
+    ("language", "message"),
+    [
+        (
+            "nl",
+            "Competitiegegevens zijn tijdelijk niet beschikbaar.",
+        ),
+        (
+            "en",
+            "Competition data is temporarily unavailable.",
+        ),
+    ],
+)
 def test_competition_page_unavailable(
     monkeypatch: pytest.MonkeyPatch,
     error: RuntimeError,
+    language: str,
+    message: str,
 ) -> None:
-    """Verify graceful error handling by the web route."""
+    """Verify localized and sanitized provider error handling."""
     get_dashboard = Mock(side_effect=error)
 
     monkeypatch.setattr(
@@ -438,12 +483,20 @@ def test_competition_page_unavailable(
         get_dashboard,
     )
 
-    with TestClient(app) as client:
+    with TestClient(
+        app,
+        cookies={"aegis_language": language},
+    ) as client:
         response = client.get("/competition")
 
     assert response.status_code == 503
-    assert "Competition data is temporarily unavailable" in (response.text)
+    assert f'<html lang="{language}">' in response.text
+    assert message in response.text
     assert str(error) not in response.text
+
+    get_dashboard.assert_called_once_with(
+        force_refresh=False,
+    )
 
 
 def test_homepage_application_version() -> None:

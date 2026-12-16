@@ -1,0 +1,28 @@
+<div class="header-controls">
+    <div class="language-control">
+        <label for="language-selector">
+            {% if language == "nl" %}
+                Taal
+            {% else %}
+                Language
+            {% endif %}
+        </label>
+
+        <select id="language-selector"
+                name="language">
+            <option value="nl"
+                {% if language == "nl" %}selected{% endif %}>
+                Nederlands
+            </option>
+
+            <option value="en"
+                {% if language == "en" %}selected{% endif %}>
+                English
+            </option>
+        </select>
+    </div>
+
+    <div class="version">
+        Build {{ app_version }}
+    </div>
+</div>

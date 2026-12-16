@@ -1,24 +1,16 @@
 """Competition intelligence web routes."""
 
-from pathlib import Path
-
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
-from fastapi.templating import Jinja2Templates
 
+from backend.core.templates import templates
 from backend.core.version import APP_VERSION
 from backend.providers.api_football import FootballAPIError
 from backend.services.competition_dashboard import (
     CompetitionDashboardService,
 )
 
-BASE_DIR = Path(__file__).resolve().parents[1]
-
 router = APIRouter()
-
-templates = Jinja2Templates(
-    directory=str(BASE_DIR / "templates"),
-)
 
 dashboard_service = CompetitionDashboardService()
 
@@ -42,10 +34,7 @@ def competition_page(
                 "dashboard": None,
                 "app_version": APP_VERSION,
                 "show_football_logos": False,
-                "error": (
-                    "Competition data is temporarily unavailable. "
-                    "Check the provider connection and try again."
-                ),
+                "error": "error.competition",
             },
             status_code=503,
         )

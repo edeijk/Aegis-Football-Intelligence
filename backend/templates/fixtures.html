@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="{{ language }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ t("fixtures.title") }} | AEGIS</title>
+
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/competition.css">
+    <link rel="stylesheet" href="/static/css/fixtures.css">
+
+    <link rel="icon" type="image/png"
+          href="/static/images/branding/aegis-icon.png">
+    <script src="/static/js/navigation.js" defer></script>
+    <script src="/static/js/language.js" defer></script>
+    <script src="/static/js/matchweek.js" defer></script>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <a class="brand-home" href="/"
+           aria-label="AEGIS Football Intelligence home">
+            <img class="brand-logo"
+                 src="/static/images/branding/aegis-primary.png"
+                 alt="AEGIS - Applied AI & Data Intelligence">
+        </a>
+
+        <div class="brand-project">
+            <div class="brand-project-name">
+                Football Intelligence
+            </div>
+
+            <div class="brand-project-description">
+                {{ t("brand.description") }}
+            </div>
+        </div>
+    </div>
+
+    {% include "components/language_selector.html" %}
+</header>
+
+<div class="application">
+
+    <aside class="sidebar">
+        {% include "components/navigation.html" %}
+    </aside>
+
+    <main class="workspace">
+
+        <div class="page-heading">
+            <div>
+                <div class="eyebrow">
+                    {{ t("fixtures.eyebrow") }}
+                </div>
+
+                <h1>{{ t("fixtures.title") }}</h1>
+
+                <p class="subtitle">
+                    {{ t("fixtures.subtitle") }}
+                </p>
+            </div>
+
+            <a class="refresh-button"
+               href="/fixtures?refresh=true{% if selected_week %}&amp;matchweek={{ selected_week }}{% endif %}">
+                {{ t("common.refresh") }}
+            </a>
+        </div>
+
+        {% if error %}
+
+        <section class="panel error-panel">
+            <h2>{{ t("error.title") }}</h2>
+            <p>{{ t(error) }}</p>
+        </section>
+
+        {% else %}
+
+        <section class="competition-banner">
+            <div>
+                <div class="eyebrow">{{ t("country.upper") }}</div>
+                <h2>{{ t("fixtures.banner") }}</h2>
+                <p>
+                    {{ t("common.season") }} {{ dashboard.snapshot.season }}/{{
+                        dashboard.snapshot.season + 1
+                    }}
+                </p>
+            </div>
+
+            <div class="competition-dates">
+                <span>{{ t("fixtures.progress") }}</span>
+                <strong>
+                    {% if dashboard.season_progress is not none %}
+                        {{ number(dashboard.season_progress, 1) }}%
+                    {% else %}
+                        {{ t("common.na") }}
+                    {% endif %}
+                </strong>
+            </div>
+        </section>
+
+        <section class="kpi-grid fixture-kpi-grid">
+
+            <article class="kpi-card">
+                <span>{{ t("fixtures.total") }}</span>
+                <strong>{{ dashboard.total_fixtures }}</strong>
+                <small>{{ t("fixtures.regular_season") }}</small>
+            </article>
+
+            <article class="kpi-card">
+                <span>{{ t("fixtures.completed") }}</span>
+                <strong>{{ dashboard.completed_count }}</strong>
+                <small>{{ t("fixtures.finished") }}</small>
+            </article>
+
+            <article class="kpi-card">
+                <span>{{ t("fixtures.upcoming") }}</span>
+                <strong>{{ dashboard.upcoming_count }}</strong>
+                <small>{{ t("fixtures.not_started") }}</small>
+            </article>
+
+            <article class="kpi-card">
+                <span>{{ t("fixtures.postponed") }}</span>
+                <strong>{{ dashboard.postponed_count }}</strong>
+                <small>{{ t("fixtures.rescheduling") }}</small>
+            </article>
+
+            <article class="kpi-card">
+                <span>{{ t("fixtures.total_goals") }}</span>
+                <strong>
+                    {{ dashboard.total_goals
+                       if dashboard.total_goals is not none
+                       else t("common.na") }}
+                </strong>
+                <small>{{ t("fixtures.known_scores") }}</small>
+            </article>
+
+            <article class="kpi-card">
+                <span>{{ t("fixtures.goals_per_match") }}</span>
+                <strong>
+                    {% if dashboard.goals_per_match is not none %}
+                        {{ number(dashboard.goals_per_match, 2) }}
+                    {% else %}
+                        {{ t("common.na") }}
+                    {% endif %}
+                </strong>
+                <small>{{ t("fixtures.scored_matches") }}</small>
+            </article>
+
+        </section>
+
+        <section class="fixture-status-summary">
+            <span>{{ t("fixtures.live") }}: {{ dashboard.live_count }}</span>
+            <span>{{ t("fixtures.other") }}: {{ dashboard.other_count }}</span>
+            <span>{{ t("fixtures.timezone") }}: Europe/Amsterdam</span>
+        </section>
+
+        <section class="panel" id="matchweek-panel" aria-busy="false">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>{{ t("fixtures.schedule") }}</h2>
+                    <p>{{ t("fixtures.select_matchweek") }}</p>
+                </div>
+
+                <span class="source-label">API-Football</span>
+            </div>
+
+            <div class="matchweek-toolbar">
+
+                {% if previous_week is not none %}
+                <a class="matchweek-button"
+                   href="/fixtures?matchweek={{ previous_week }}">
+                    &larr; {{ t("common.previous") }}
+                </a>
+                {% else %}
+                <span class="matchweek-button disabled">
+                    &larr; {{ t("common.previous") }}
+                </span>
+                {% endif %}
+
+                <form method="get"
+                      action="/fixtures"
+                      class="matchweek-form">
+
+                    <label for="matchweek">{{ t("fixtures.matchweek") }}</label>
+
+                    <select id="matchweek" name="matchweek"
+                            {% if not matchweeks %}disabled{% endif %}>
+                        {% for week in matchweeks %}
+                        <option value="{{ week }}"
+                            {% if week == selected_week %}
+                                selected
+                            {% endif %}>
+                            {{ t("fixtures.matchweek") }} {{ week }}
+                        </option>
+                        {% endfor %}
+                    </select>
+
+                    <button type="submit" data-matchweek-submit
+                            class="matchweek-button"
+                            {% if not matchweeks %}disabled{% endif %}>
+                        {{ t("common.go") }}
+                    </button>
+
+                </form>
+
+                {% if next_week is not none %}
+                <a class="matchweek-button"
+                   href="/fixtures?matchweek={{ next_week }}">
+                    {{ t("common.next") }} &rarr;
+                </a>
+                {% else %}
+                <span class="matchweek-button disabled">
+                    {{ t("common.next") }} &rarr;
+                </span>
+                {% endif %}
+
+            </div>
+
+            <div class="matchweek-heading" aria-live="polite">
+                <h3>
+                    {% if selected_week is not none %}
+                        {{ t("fixtures.matchweek") }} {{ selected_week }}
+                    {% else %}
+                        {{ t("fixtures.no_matchweek") }}
+                    {% endif %}
+                </h3>
+
+                <span>{{ fixtures|length }} {{ t("common.matches") }}</span>
+            </div>
+
+            <div class="fixture-grid">
+
+                {% for fixture in fixtures %}
+
+                {% set kickoff =
+                    fixture.kickoff.astimezone(local_timezone) %}
+
+                <article class="fixture-card">
+
+                    <div class="fixture-card-header">
+                        <span class="fixture-date">
+                            {{ date(kickoff, include_weekday=True) }}
+                        </span>
+
+                        <span class="fixture-status
+                            {% if fixture.status.is_completed %}
+                                status-completed
+                            {% elif fixture.status.is_live %}
+                                status-live
+                            {% elif fixture.status.short == "PST" %}
+                                status-postponed
+                            {% else %}
+                                status-scheduled
+                            {% endif %}">
+                            {{ status_text(fixture.status.short, fixture.status.long) }}
+                        </span>
+                    </div>
+
+                    <div class="fixture-scoreboard">
+
+                        <div class="fixture-team">
+                            <span class="team-role">{{ t("common.home") }}</span>
+
+                            <strong>
+                                {{ fixture.home_team.name }}
+                            </strong>
+                        </div>
+
+                        <div class="fixture-score">
+
+                            {% if fixture.status.is_completed
+                                  or fixture.status.is_live %}
+
+                                {% if fixture.goals.is_available %}
+                                    <strong>
+                                        {{ fixture.goals.home }}
+                                        -
+                                        {{ fixture.goals.away }}
+                                    </strong>
+                                {% else %}
+                                    <strong>&mdash;</strong>
+                                {% endif %}
+
+                            {% elif fixture.status.short == "PST" %}
+
+                                <strong class="fixture-kickoff">
+                                    {{ t("fixtures.to_be_determined") }}
+                                </strong>
+
+                            {% elif fixture.status.short == "NS" %}
+
+                                <strong class="fixture-kickoff">
+                                    {{ kickoff.strftime("%H:%M") }}
+                                </strong>
+
+                            {% else %}
+
+                                <strong>&mdash;</strong>
+
+                            {% endif %}
+
+                        </div>
+
+                        <div class="fixture-team">
+                            <span class="team-role">{{ t("common.away") }}</span>
+
+                            <strong>
+                                {{ fixture.away_team.name }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <div class="fixture-details">
+
+                        {% if fixture.venue.name %}
+                        <div>
+                            {{ fixture.venue.name }}
+
+                            {% if fixture.venue.city %}
+                                &middot; {{ fixture.venue.city }}
+                            {% endif %}
+                        </div>
+                        {% endif %}
+
+                        {% if fixture.score.halftime.is_available %}
+                        <div>
+                            {{ t("fixtures.halftime") }}:
+                            {{ fixture.score.halftime.home }}
+                            -
+                            {{ fixture.score.halftime.away }}
+                        </div>
+                        {% endif %}
+
+                        {% if fixture.referee %}
+                        <div>
+                            {{ t("fixtures.referee") }}: {{ fixture.referee }}
+                        </div>
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+                {% else %}
+
+                <p>{{ t("fixtures.no_fixtures") }}</p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <div class="data-timestamp">
+            {{ t("common.retrieved") }}:
+            {{ date(dashboard.snapshot.retrieved_at) }} {{ dashboard.snapshot.retrieved_at.strftime('%H:%M:%S') }} UTC
+            &middot; {{ t("common.source") }}: {{ dashboard.snapshot.source }}
+        </div>
+
+        {% endif %}
+
+        <footer>
+            AEGIS &mdash; Turning Data into Intelligence.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
