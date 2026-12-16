@@ -197,3 +197,94 @@ Windows batch and command scripts may use CRLF.
 Ensure consistent source formatting across
 development environments and minimize unnecessary
 Git differences.
+
+---
+
+## ADR-015 - API Endpoint Security
+
+Date: 2026-12-16
+
+Status: Accepted
+
+### Decision
+
+Restrict API provider requests to validated relative
+endpoint paths.
+
+### Rationale
+
+Reduce the risk of sending API credentials to
+unauthorized external hosts.
+
+### Consequences
+
+- Absolute URLs are rejected.
+- Protocol-relative URLs are rejected.
+- Path traversal patterns are rejected.
+- Double slashes are rejected.
+- Query parameters must use the params argument.
+
+---
+
+## ADR-016 - API Usage Monitoring
+
+Date: 2026-12-16
+
+Status: Accepted
+
+### Decision
+
+Implement API usage monitoring as a separate
+application service.
+
+Use an immutable API usage snapshot and a
+configurable in-memory cache.
+
+The default cache duration is 300 seconds.
+
+### Rationale
+
+- Reduce unnecessary provider requests.
+- Monitor available API capacity.
+- Separate monitoring from data retrieval.
+- Enable future dashboard integration.
+- Support deterministic automated testing.
+
+### Consequences
+
+- Cached status may be up to 300 seconds old.
+- Forced refresh is supported.
+- Cache state is local to the service instance.
+- Cache state is not persistent.
+- Concurrent access requires future consideration.
+- Monitoring does not enforce API request limits.
+
+---
+
+## ADR-017 - Football Data Engine Validation
+
+Date: 2026-12-16
+
+Status: Accepted
+
+### Decision
+
+Accept Build 0.1.1 as the technical foundation
+for Competition Intelligence.
+
+### Validation
+
+- 42 automated tests passed.
+- Backend coverage reached 100 percent.
+- All measured branches were covered.
+- Ruff and Mypy validation passed.
+- Live Eredivisie data retrieval succeeded.
+- All 18 standings entries were retrieved.
+- Live API usage monitoring succeeded.
+
+### Consequences
+
+Competition Intelligence development may proceed.
+
+Data licensing and production readiness require
+separate validation.

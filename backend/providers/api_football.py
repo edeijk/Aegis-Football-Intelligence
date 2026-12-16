@@ -1,5 +1,6 @@
 """API-Football data provider."""
 
+import re
 from typing import Any
 
 import httpx
@@ -35,6 +36,11 @@ class APIFootballClient:
         params: dict[str, str | int] | None = None,
     ) -> dict[str, Any]:
         """Retrieve and validate an API response."""
+        if not re.fullmatch(r"/[a-zA-Z0-9_/-]+", endpoint):
+            raise FootballAPIError("Invalid API endpoint.")
+
+        if "//" in endpoint:
+            raise FootballAPIError("Invalid API endpoint.")
         try:
             response = self._client.get(
                 endpoint,
