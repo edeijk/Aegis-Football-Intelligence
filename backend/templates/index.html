@@ -6,19 +6,43 @@
         name="viewport"
         content="width=device-width, initial-scale=1.0"
     >
+
     <title>{{ app_name }}</title>
+
     <link
         rel="stylesheet"
         href="{{ url_for('static', path='/css/main.css') }}"
+    >
+    <link
+        rel="icon"
+        type="image/png"
+        href="/static/images/branding/aegis-icon.png"
     >
 </head>
 
 <body>
     <header class="topbar">
         <div class="brand">
-            <div class="brand-name">A E G I S</div>
-            <div class="brand-subtitle">
-                Football Intelligence
+            <a class="brand-home"
+               href="/"
+               aria-label="AEGIS Football Intelligence home">
+
+                <img
+                    class="brand-logo"
+                    src="/static/images/branding/aegis-primary.png"
+                    alt="AEGIS - Applied AI & Data Intelligence"
+                >
+
+            </a>
+
+            <div class="brand-project">
+                <div class="brand-project-name">
+                    Football Intelligence
+                </div>
+
+                <div class="brand-project-description">
+                    Professional Football Analytics
+                </div>
             </div>
         </div>
 
@@ -30,25 +54,41 @@
     <div class="application">
         <aside class="sidebar">
             <div class="navigation-title">
+                INTELLIGENCE WORKSPACE
+            </div>
+
+            <nav class="navigation">
+                <a class="nav-item active"
+                   href="/"
+                   aria-current="page">
+                    Overview
+                </a>
+
+                <a class="nav-item" href="/competition">
+                    Competition
+                </a>
+
+                <span class="nav-item">Fixtures</span>
+                <span class="nav-item">Club Intelligence</span>
+                <span class="nav-item">Match Analysis</span>
+                <span class="nav-item">Player Intelligence</span>
+                <span class="nav-item">Scouting</span>
+                <span class="nav-item">Opposition</span>
+                <span class="nav-item">Training</span>
+                <span class="nav-item">Predictive AI</span>
+                <span class="nav-item">Visual Intelligence</span>
+                <span class="nav-item">Reporting</span>
+            </nav>
+
+            <div class="navigation-title workspace-title">
                 WORKSPACES
             </div>
 
             <nav class="navigation">
-                <a class="nav-item active" href="/">
-                    Overview
-                </a>
-                <span class="nav-item">
-                    Desktop Analysis
-                </span>
-                <span class="nav-item">
-                    Pitchside
-                </span>
-                <span class="nav-item">
-                    Training Ground
-                </span>
-                <span class="nav-item">
-                    Presentation
-                </span>
+                <span class="nav-item">Desktop Analysis</span>
+                <span class="nav-item">Pitchside</span>
+                <span class="nav-item">Training Ground</span>
+                <span class="nav-item">Presentation</span>
             </nav>
         </aside>
 
@@ -67,8 +107,29 @@
             </section>
 
             <section class="module-grid">
+
+                <a class="module-card module-card-live"
+                   href="/competition">
+
+                    <div class="module-status module-status-live">
+                        OPERATIONAL
+                    </div>
+
+                    <h2>Competition</h2>
+
+                    <p>
+                        Live standings, league performance,
+                        recent form and competition analytics.
+                    </p>
+
+                    <span class="module-action">
+                        Open Competition &rarr;
+                    </span>
+                </a>
+
                 {% for module in [
-                    ("Competition", "Standings and fixtures"),
+                    ("Fixtures", "Match schedules and results"),
+                    ("Club Intelligence", "Club performance profiles"),
                     ("Match Analysis", "Match performance"),
                     ("Player Intelligence", "Player profiles"),
                     ("Scouting", "Recruitment and comparison"),
@@ -78,6 +139,7 @@
                     ("Visual Intelligence", "Video and tracking"),
                     ("Reporting", "Professional presentations")
                 ] %}
+
                 <article class="module-card">
                     <div class="module-status">
                         PLANNED
@@ -87,14 +149,21 @@
 
                     <p>{{ module[1] }}</p>
                 </article>
+
                 {% endfor %}
+
             </section>
 
             <section class="system-panel">
                 <div class="status-indicator"></div>
+
                 <div>
                     <strong>Application operational</strong>
-                    <p>Foundation build successfully loaded.</p>
+
+                    <p>
+                        Competition Intelligence is available.
+                        Foundation build successfully loaded.
+                    </p>
                 </div>
             </section>
         </main>

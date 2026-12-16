@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Competition Intelligence | AEGIS</title>
+
+        <link rel="stylesheet"
+          href="/static/css/main.css">
+
+    <link rel="stylesheet"
+          href="/static/css/competition.css"
+    >
+    <link
+        rel="icon"
+        type="image/png"
+        href="/static/images/branding/aegis-icon.png"
+    >
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <a class="brand-home"
+           href="/"
+           aria-label="AEGIS Football Intelligence home">
+
+            <img
+                class="brand-logo"
+                src="/static/images/branding/aegis-primary.png"
+                alt="AEGIS - Applied AI & Data Intelligence"
+            >
+
+        </a>
+
+        <div class="brand-project">
+            <div class="brand-project-name">
+                Football Intelligence
+            </div>
+
+            <div class="brand-project-description">
+                Professional Football Analytics
+            </div>
+        </div>
+    </div>
+
+    <div class="version">
+        Build {{ app_version }}
+    </div>
+</header>
+
+<div class="application">
+
+    <aside class="sidebar">
+
+        <div class="navigation-title">
+            INTELLIGENCE WORKSPACE
+        </div>
+
+        <nav class="navigation">
+            <a href="/">Overview</a>
+
+            <a href="/competition"
+               class="active"
+               aria-current="page">
+                Competition
+            </a>
+
+            <span>Fixtures</span>
+            <span>Club Intelligence</span>
+            <span>Match Analysis</span>
+            <span>Player Intelligence</span>
+            <span>Scouting</span>
+            <span>Opposition</span>
+            <span>Training</span>
+            <span>Predictive AI</span>
+            <span>Visual Intelligence</span>
+            <span>Reporting</span>
+        </nav>
+
+    </aside>
+
+    <main class="workspace">
+
+        <div class="page-heading">
+
+            <div>
+                <div class="eyebrow">
+                    COMPETITION INTELLIGENCE
+                </div>
+
+                <h1>Competition Overview</h1>
+
+                <p class="subtitle">
+                    Professional league performance analysis
+                </p>
+            </div>
+
+            <a class="refresh-button"
+               href="/competition?refresh=true">
+                Refresh data
+            </a>
+
+        </div>
+
+        {% if error %}
+
+        <section class="panel error-panel">
+            <h2>Data unavailable</h2>
+            <p>{{ error }}</p>
+        </section>
+
+        {% else %}
+
+        {% set snapshot = dashboard.snapshot %}
+        {% set competition = snapshot.competition %}
+        {% set leader = snapshot.leader %}
+
+        <section class="competition-banner">
+
+            <div>
+                <div class="eyebrow">
+                    {{ competition.country }}
+                </div>
+
+                <div class="competition-identity">
+
+                    {% if show_football_logos and competition.logo_url %}
+                        <img
+                            class="competition-logo"
+                            src="{{ competition.logo_url }}"
+                            alt=""
+                            referrerpolicy="no-referrer"
+                        >
+                    {% endif %}
+
+                    <h2>{{ competition.name }}</h2>
+
+                </div>
+
+                <p>
+                    Season {{ competition.season }}/
+                    {{- competition.season + 1 }}
+                </p>
+            </div>
+
+            <div class="competition-dates">
+                <span>Season period</span>
+
+                <strong>
+                    {{ competition.season_start.strftime(
+                        '%d %b %Y'
+                    ) }}
+                    –
+                    {{ competition.season_end.strftime(
+                        '%d %b %Y'
+                    ) }}
+                </strong>
+            </div>
+
+        </section>
+
+        <section class="kpi-grid">
+
+            <article class="kpi-card">
+                <span>Clubs</span>
+                <strong>{{ snapshot.team_count }}</strong>
+                <small>Competition participants</small>
+            </article>
+
+            <article class="kpi-card">
+                <span>League leader</span>
+
+                <strong class="team-kpi">
+                    {{ leader.team_name if leader else 'N/A' }}
+                </strong>
+
+                <small>
+                    {{ leader.points if leader else 'N/A' }}
+                    points
+                </small>
+            </article>
+
+            <article class="kpi-card">
+                <span>Matches played</span>
+
+                <strong>
+                    {{ dashboard.matches_played }}
+                </strong>
+
+                <small>Completed league matches</small>
+            </article>
+
+            <article class="kpi-card">
+                <span>Total goals</span>
+                <strong>{{ dashboard.total_goals }}</strong>
+                <small>Goals scored this season</small>
+            </article>
+
+            <article class="kpi-card">
+                <span>Goals per match</span>
+
+                <strong>
+                    {% if dashboard.goals_per_match is not none %}
+                        {{ '%.2f'|format(
+                            dashboard.goals_per_match
+                        ) }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </strong>
+
+                <small>Competition scoring average</small>
+            </article>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>League Standings</h2>
+                    <p>Competition performance and recent form</p>
+                </div>
+
+                <span class="source-label">
+                    API-Football
+                </span>
+            </div>
+
+            <div class="table-container">
+
+                <table class="standings-table">
+
+                    <thead>
+                        <tr>
+                            <th>POS</th>
+                            <th>CLUB</th>
+                            <th>P</th>
+                            <th>W</th>
+                            <th>D</th>
+                            <th>L</th>
+                            <th>GF</th>
+                            <th>GA</th>
+                            <th>GD</th>
+                            <th>PTS</th>
+                            <th>PPG</th>
+                            <th>FORM</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% for team in snapshot.standings %}
+
+                        <tr>
+
+                            <td>
+                                <span class="rank">
+                                    {{ team.rank }}
+                                </span>
+                            </td>
+
+                            <td class="club-name">
+                                <div class="club-identity">
+
+                                    {% if show_football_logos and team.team_logo %}
+                                        <img
+                                            class="club-logo"
+                                            src="{{ team.team_logo }}"
+                                            alt=""
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                        >
+                                    {% endif %}
+
+                                    <span>{{ team.team_name }}</span>
+
+                                </div>
+                            </td>
+
+                            <td>{{ team.played }}</td>
+                            <td>{{ team.won }}</td>
+                            <td>{{ team.drawn }}</td>
+                            <td>{{ team.lost }}</td>
+                            <td>{{ team.goals_for }}</td>
+                            <td>{{ team.goals_against }}</td>
+
+                            <td class="
+                                {% if team.goal_difference > 0 %}
+                                    positive
+                                {% elif team.goal_difference < 0 %}
+                                    negative
+                                {% endif %}
+                            ">
+                                {{ '%+d'|format(
+                                    team.goal_difference
+                                ) }}
+                            </td>
+
+                            <td class="points">
+                                {{ team.points }}
+                            </td>
+
+                            <td>
+                                {% if team.points_per_game
+                                      is not none %}
+                                    {{ '%.2f'|format(
+                                        team.points_per_game
+                                    ) }}
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+
+                            <td>
+
+                                <div class="form-sequence">
+
+                                {% for result in team.form or '' %}
+
+                                    <span class="form-result
+                                        {% if result == 'W' %}
+                                            form-win
+                                        {% elif result == 'D' %}
+                                            form-draw
+                                        {% elif result == 'L' %}
+                                            form-loss
+                                        {% endif %}
+                                    ">
+                                        {{ result }}
+                                    </span>
+
+                                {% else %}
+                                    —
+                                {% endfor %}
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+                            <td colspan="12">
+                                No standings available.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="table-legend">
+                <span>P: Played</span>
+                <span>W: Won</span>
+                <span>D: Drawn</span>
+                <span>L: Lost</span>
+                <span>GF: Goals for</span>
+                <span>GA: Goals against</span>
+                <span>GD: Goal difference</span>
+                <span>PPG: Points per game</span>
+            </div>
+
+        </section>
+
+        <div class="analytics-grid">
+
+            <section class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Points Distribution</h2>
+                        <p>Relative competition performance</p>
+                    </div>
+                </div>
+
+                <div class="points-chart">
+
+                {% for team in snapshot.standings %}
+
+                    <div class="chart-row">
+
+                        <<div class="chart-club">
+
+                            {% if show_football_logos and team.team_logo %}
+                                <img
+                                    class="chart-club-logo"
+                                    src="{{ team.team_logo }}"
+                                    alt=""
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer"
+                                >
+                            {% endif %}
+
+                            <span class="chart-team"
+                                  title="{{ team.team_name }}">
+                                {{ team.team_name }}
+                            </span>
+
+                        </div>
+
+                        <div class="chart-track">
+
+                            <div class="chart-bar
+                                {% if team.rank == 1 %}
+                                    chart-leader
+                                {% endif %}
+                            "
+                            style="width: {{
+                                [
+                                    0,
+                                    team.points /
+                                    dashboard.maximum_points * 100
+                                ]|max
+                            }}%">
+                            </div>
+
+                        </div>
+
+                        <strong>{{ team.points }}</strong>
+
+                    </div>
+
+                {% else %}
+                    <p>No standings available.</p>
+                {% endfor %}
+
+                </div>
+
+            </section>
+
+            <section class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Data Provider Monitoring</h2>
+                        <p>API-Football subscription and usage</p>
+                    </div>
+                </div>
+
+                {% set usage = dashboard.api_usage %}
+
+                {% if usage %}
+
+                    <div class="provider-name">
+                        API-Football {{ usage.plan }}
+                    </div>
+
+                    <div class="provider-status">
+                        {% if usage.active %}
+                            <span class="positive">Active</span>
+                        {% else %}
+                            <span class="negative">Inactive</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="usage-grid">
+
+                        <div class="usage-item">
+                            <span>Daily limit</span>
+                            <strong>{{ usage.daily_limit }}</strong>
+                        </div>
+
+                        <div class="usage-item">
+                            <span>Requests used</span>
+                            <strong>
+                                {{ usage.requests_used }}
+                            </strong>
+                        </div>
+
+                        <div class="usage-item">
+                            <span>Remaining</span>
+                            <strong>
+                                {{ usage.requests_remaining }}
+                            </strong>
+                        </div>
+
+                        <div class="usage-item">
+                            <span>Available capacity</span>
+                            <strong>
+                                {{ '%.2f'|format(
+                                    usage.available_percentage
+                                ) }}%
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <div class="capacity-track">
+
+                        <div class="capacity-bar"
+                             style="width: {{
+                                 usage.available_percentage
+                             }}%">
+                        </div>
+
+                    </div>
+
+                    <div class="provider-details">
+                        <span>Subscription expiration</span>
+                        <strong>
+                            {{ usage.subscription_end[:10] }}
+                        </strong>
+                    </div>
+
+                    <div class="provider-details">
+                        <span>Status checked (UTC)</span>
+                        <strong>
+                            {{ usage.checked_at.strftime(
+                                '%d %b %Y %H:%M:%S'
+                            ) }}
+                        </strong>
+                    </div>
+
+                {% else %}
+
+                    <p>Provider usage is currently unavailable.</p>
+
+                {% endif %}
+
+                <div class="provider-details">
+                    <span>Dashboard cache</span>
+                    <strong>300 seconds</strong>
+                </div>
+
+            </section>
+
+        </div>
+
+        <div class="data-timestamp">
+            Data retrieved:
+            {{ snapshot.retrieved_at.strftime(
+                '%d %B %Y · %H:%M:%S'
+            ) }} UTC
+            | Source: {{ snapshot.source }}
+        </div>
+
+        {% endif %}
+
+        <footer>
+            AEGIS — Turning Data into Intelligence.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

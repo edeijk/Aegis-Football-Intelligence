@@ -2,7 +2,8 @@
 
 from fastapi.testclient import TestClient
 
-from backend.main import APP_NAME, APP_VERSION, app
+from backend.core.version import APP_NAME, APP_VERSION
+from backend.main import app
 
 client = TestClient(app)
 
@@ -51,3 +52,23 @@ def test_unknown_endpoint() -> None:
     response = client.get("/unknown-endpoint")
 
     assert response.status_code == 404
+
+
+def test_homepage_competition_navigation() -> None:
+    """Verify navigation to the operational competition module."""
+    with TestClient(app) as client:
+        response = client.get("/")
+
+    assert response.status_code == 200
+    assert 'href="/competition"' in response.text
+    assert "OPERATIONAL" in response.text
+    assert "Open Competition" in response.text
+
+
+def test_homepage_application_version() -> None:
+    """Verify that the homepage displays the application version."""
+    with TestClient(app) as client:
+        response = client.get("/")
+
+    assert response.status_code == 200
+    assert f"Build {APP_VERSION}" in response.text

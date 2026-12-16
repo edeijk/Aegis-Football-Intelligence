@@ -7,8 +7,8 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-APP_NAME = "AEGIS Football Intelligence"
-APP_VERSION = "0.0.4"
+from backend.core.version import APP_NAME, APP_VERSION
+from backend.routes.competition import router as competition_router
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -20,9 +20,17 @@ app = FastAPI(
     ),
 )
 
-app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
+app.mount(
+    "/static",
+    StaticFiles(directory=BASE_DIR / "static"),
+    name="static",
+)
 
-templates = Jinja2Templates(directory=BASE_DIR / "templates")
+templates = Jinja2Templates(
+    directory=BASE_DIR / "templates",
+)
+
+app.include_router(competition_router)
 
 
 @app.get("/", response_class=HTMLResponse)

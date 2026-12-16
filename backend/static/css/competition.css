@@ -1,0 +1,746 @@
+/* ==========================================================
+   AEGIS Football Intelligence
+   Competition Intelligence
+   ========================================================== */
+
+/* Page layout */
+
+.workspace {
+    min-width: 0;
+}
+
+.build-label {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.navigation a,
+.navigation span {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 7px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.navigation a:hover {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+}
+
+.navigation a.active {
+    background: var(--surface-hover);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.navigation span {
+    opacity: 0.65;
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 26px;
+}
+
+.subtitle {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Refresh button */
+
+.refresh-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 20px;
+    background: var(--surface-hover);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 150ms ease;
+}
+
+.refresh-button:hover {
+    background: #29445e;
+    border-color: var(--accent);
+}
+
+.refresh-button:focus-visible,
+.navigation a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Competition banner */
+
+.competition-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 24px;
+    padding: 28px;
+    background: linear-gradient(
+        120deg,
+        var(--surface),
+        var(--sidebar)
+    );
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    border-left: 4px solid var(--accent);
+}
+
+.competition-banner h2 {
+    margin: 8px 0;
+    font-size: 30px;
+    font-weight: 650;
+}
+
+.competition-banner p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.competition-dates {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.competition-dates span {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.competition-dates strong {
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Competition KPI cards */
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 170px), 1fr)
+    );
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.kpi-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    min-height: 140px;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.kpi-card:hover {
+    border-color: var(--accent);
+}
+
+.kpi-card > span {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.kpi-card > strong {
+    color: var(--accent);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.kpi-card > strong.team-kpi {
+    font-size: 21px;
+    overflow-wrap: anywhere;
+}
+
+.kpi-card > small {
+    margin-top: auto;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Dashboard panels */
+
+.panel {
+    min-width: 0;
+    margin-bottom: 24px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.panel-heading h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.panel-heading p {
+    margin: 6px 0 0;
+    font-size: 13px;
+}
+
+.source-label {
+    padding: 6px 10px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--accent);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* League standings */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: #405a73 var(--background);
+}
+
+.standings-table {
+    width: 100%;
+    min-width: 880px;
+    border-collapse: collapse;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.standings-table thead {
+    background: var(--background);
+}
+
+.standings-table th {
+    padding: 15px 10px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.standings-table td {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-primary);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.standings-table th:nth-child(2),
+.standings-table td:nth-child(2) {
+    text-align: left;
+}
+
+.standings-table tbody tr:nth-child(even) {
+    background: rgb(255 255 255 / 2%);
+}
+
+.standings-table tbody tr:hover {
+    background: var(--surface-hover);
+}
+
+.standings-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.standings-table .rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.standings-table tbody tr:first-child .rank {
+    background: rgb(54 182 160 / 15%);
+    border-radius: 5px;
+    color: var(--success);
+    font-weight: 700;
+}
+
+.standings-table .club-name {
+    min-width: 170px;
+    font-weight: 600;
+}
+
+.standings-table .points {
+    background: rgb(98 185 207 / 5%);
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.positive,
+.standings-table td.positive {
+    color: #36b6a0;
+}
+
+.negative,
+.standings-table td.negative {
+    color: #f07878;
+}
+
+/* Recent form */
+
+.form-sequence {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.form-result {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: var(--background);
+    border-radius: 5px;
+    color: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.form-win {
+    background: rgb(54 182 160 / 18%);
+    color: #56d9b8;
+}
+
+.form-draw {
+    background: rgb(154 176 199 / 18%);
+    color: #b7c8da;
+}
+
+.form-loss {
+    background: rgb(240 120 120 / 18%);
+    color: #f07878;
+}
+
+/* Standings legend */
+
+.table-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-top: 18px;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+/* Analytics layout */
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.4fr)
+        minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+/* Points distribution chart */
+
+.points-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.chart-row {
+    display: grid;
+    grid-template-columns:
+        minmax(110px, 145px)
+        minmax(0, 1fr)
+        32px;
+    align-items: center;
+    gap: 12px;
+}
+
+.chart-team {
+    overflow: hidden;
+    color: var(--text-secondary);
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.chart-track {
+    height: 18px;
+    overflow: hidden;
+    background: var(--background);
+    border-radius: 4px;
+}
+
+.chart-bar {
+    height: 100%;
+    max-width: 100%;
+    background: linear-gradient(
+        90deg,
+        #397e9f,
+        var(--accent)
+    );
+    border-radius: 4px;
+}
+
+.chart-bar.chart-leader {
+    background: linear-gradient(
+        90deg,
+        #237d70,
+        var(--success)
+    );
+}
+
+.chart-row > strong {
+    color: var(--text-primary);
+    font-size: 13px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Data provider monitoring */
+
+.provider-name {
+    margin-bottom: 8px;
+    color: var(--text-primary);
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.provider-status {
+    margin-bottom: 22px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.usage-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.usage-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 16px;
+    background: var(--sidebar);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.usage-item > span {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.usage-item > strong {
+    color: var(--accent);
+    font-size: 24px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.capacity-track {
+    height: 10px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    background: var(--background);
+    border-radius: 6px;
+}
+
+.capacity-bar {
+    height: 100%;
+    max-width: 100%;
+    background: var(--success);
+    border-radius: 6px;
+}
+
+.provider-details {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.provider-details > span {
+    color: var(--text-secondary);
+}
+
+.provider-details > strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.provider-details:last-child {
+    border-bottom: none;
+}
+
+/* Error handling */
+
+.error-panel {
+    border-left: 4px solid #f07878;
+}
+
+.error-panel h2 {
+    margin-top: 0;
+    color: #f07878;
+}
+
+/* Data timestamp and footer */
+
+.data-timestamp {
+    margin-bottom: 24px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.workspace > footer {
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Smaller desktop screens */
+
+@media (max-width: 1400px) {
+    .analytics-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+}
+
+/* Tablet landscape */
+
+@media (max-width: 1024px) {
+    .competition-banner {
+        padding: 22px;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .standings-table td {
+        padding: 12px 8px;
+    }
+}
+
+/* Tablet portrait and smartphones */
+
+@media (max-width: 768px) {
+    .page-heading {
+        align-items: flex-start;
+    }
+
+    .competition-banner {
+        padding: 20px;
+    }
+
+    .competition-banner h2 {
+        font-size: 25px;
+    }
+
+    .kpi-grid {
+        gap: 12px;
+    }
+
+    .kpi-card {
+        min-height: 125px;
+        padding: 16px;
+    }
+
+    .kpi-card > strong {
+        font-size: 26px;
+    }
+
+    .kpi-card > strong.team-kpi {
+        font-size: 19px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .panel-heading h2 {
+        font-size: 18px;
+    }
+
+    .chart-row {
+        grid-template-columns:
+            110px minmax(0, 1fr) 28px;
+        gap: 8px;
+    }
+
+    .navigation a,
+    .navigation span {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}
+
+/* Small smartphones */
+
+@media (max-width: 480px) {
+    .build-label {
+        padding: 6px 8px;
+        font-size: 10px;
+    }
+
+    .kpi-card {
+        padding: 14px;
+    }
+
+    .kpi-card > span {
+        font-size: 10px;
+    }
+
+    .usage-item {
+        padding: 12px;
+    }
+
+    .usage-item > strong {
+        font-size: 20px;
+    }
+
+    .chart-row {
+        grid-template-columns:
+            90px minmax(0, 1fr) 26px;
+    }
+
+    .refresh-button {
+        width: 100%;
+    }
+}
+
+/* ==========================================================
+   Football visual identity
+   ========================================================== */
+
+.competition-identity {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.competition-logo {
+    display: block;
+    width: 64px;
+    height: 64px;
+    padding: 8px;
+    object-fit: contain;
+    background: #f0f4f8;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.club-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.club-logo {
+    display: block;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.chart-club {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.chart-club-logo {
+    display: block;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.chart-club .chart-team {
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .competition-logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .club-logo {
+        width: 26px;
+        height: 26px;
+    }
+
+    .chart-club-logo {
+        width: 18px;
+        height: 18px;
+    }
+}

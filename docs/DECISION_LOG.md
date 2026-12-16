@@ -288,3 +288,216 @@ Competition Intelligence development may proceed.
 
 Data licensing and production readiness require
 separate validation.
+
+
+---
+
+## ADR-018 - Validated Competition Data Models
+
+Date: 2026-12-16
+
+Status: Accepted
+
+### Decision
+
+Use Pydantic models for structured competition
+information, standings entries and competition snapshots.
+
+Separate provider responses from application-level
+football data models.
+
+Declare Pydantic as an explicit runtime dependency.
+
+### Rationale
+
+- Improve data consistency.
+- Validate incoming provider data.
+- Establish reusable football data structures.
+- Support static analysis and automated testing.
+- Prepare future analytics and machine learning modules.
+
+### Consequences
+
+Provider-specific response structures are translated
+into application-level models.
+
+Additional domain validation will be introduced
+as football intelligence capabilities expand.
+
+---
+
+## ADR-019 - Competition Dashboard Caching
+
+Date: 2026-12-16
+
+Status: Accepted
+
+### Decision
+
+Implement a dedicated CompetitionDashboardService.
+
+Combine competition data and API usage information
+into an immutable dashboard snapshot.
+
+Use a default cache duration of 300 seconds.
+
+Protect dashboard cache access with a process-local lock.
+
+Support explicit forced refresh requests.
+
+### Rationale
+
+- Reduce unnecessary API requests.
+- Improve dashboard responsiveness.
+- Maintain consistent dashboard snapshots.
+- Support concurrent requests within one process.
+- Separate data retrieval from presentation.
+
+### Consequences
+
+- Cached dashboard data may be up to 300 seconds old.
+- Cache state is local to the application process.
+- Cache state is not persistent.
+- Forced refresh bypasses the dashboard cache.
+- Automatic API quota enforcement remains deferred.
+
+---
+
+## ADR-020 - Graceful Provider Degradation
+
+Date: 2026-12-16
+
+Status: Accepted
+
+### Decision
+
+Keep competition data available when API usage
+monitoring temporarily fails.
+
+Return a controlled HTTP 503 response when essential
+competition data cannot be retrieved.
+
+Do not expose internal provider errors or credentials
+through the user interface.
+
+Close provider connections after retrieval.
+
+### Rationale
+
+Supporting service failures must not unnecessarily
+disable essential football intelligence functionality.
+
+---
+
+## ADR-021 - Progressive Frontend Implementation
+
+Date: 2026-12-16
+
+Status: Accepted
+
+### Decision
+
+Continue the initial football intelligence modules
+using FastAPI, Jinja2, HTML and CSS.
+
+Defer React adoption until its additional complexity
+provides demonstrable product value.
+
+### Rationale
+
+- Deliver working functionality rapidly.
+- Reduce unnecessary infrastructure dependencies.
+- Maintain desktop and tablet compatibility.
+- Prioritize demonstrable football intelligence.
+- Support progressive frontend development.
+
+### Consequences
+
+React remains a proposed future frontend option.
+
+The existing client-server architecture is retained.
+
+---
+
+## ADR-022 - AEGIS Branding and External Logos
+
+Date: 2026-12-16
+
+Status: Accepted
+
+### Decision
+
+Integrate the approved AEGIS corporate branding
+into the application header and browser favicon.
+
+Prepare competition and club logo rendering using
+provider-supplied image URLs.
+
+Keep external football logo rendering disabled
+until applicable usage rights have been verified.
+
+### Consequences
+
+- AEGIS branding is available throughout the application.
+- External football logos are optional.
+- API access does not establish logo redistribution rights.
+- Public deployment requires separate rights validation.
+
+---
+
+## ADR-023 - Central Application Version
+
+Date: 2026-12-16
+
+Status: Accepted
+
+### Decision
+
+Maintain the application name and version in:
+
+backend/core/version.py
+
+Use the central version configuration across the
+FastAPI application, health endpoint and templates.
+
+### Rationale
+
+Prevent inconsistent release identifiers between
+application components.
+
+---
+
+## ADR-024 - Competition Intelligence Validation
+
+Date: 2026-12-16
+
+Status: Accepted
+
+### Decision
+
+Accept Build 0.1.2 as the technical foundation
+for Fixture Intelligence.
+
+### Validation
+
+- 67 automated tests passed.
+- Backend coverage reached 98 percent.
+- Competition dashboard coverage reached 100 percent.
+- Competition route coverage reached 100 percent.
+- Ruff linting and formatting passed.
+- Mypy strict validation passed.
+- Dependency validation passed.
+- Live competition data retrieval succeeded.
+- Live API usage monitoring succeeded.
+- Desktop browser rendering succeeded.
+- Tablet browser emulation succeeded.
+
+### Consequences
+
+Fixture Intelligence development may proceed.
+
+Remaining visual enhancements and non-blocking
+technical debt are documented and deferred.
+
+Production readiness, external data rights and
+physical tablet operation require separate validation.
